@@ -6,9 +6,9 @@
 > 给定 K562 的 control/reference 转录组状态和一个单基因或双基因扰动身份，预测该扰动条件下的平均转录组响应。
 
 项目已完成，包括基础模型比较、全部 131 个双基因组合的五折测试、scGPT 编码器迁移和
-Reactome 通路特征对照。最初的 13 组合测试结果也保留在仓库中。
+Reactome 通路特征对照。另有[单基因响应相加的补充对照](reports/additive_single_gene_baseline/conclusion.md)。最初的 13 组合测试结果也保留在仓库中。
 
-五折测试中，Ridge 的响应 Pearson 最高（0.8963），Mini-VC 的全基因 MSE 最低（0.001935），
+在五折主表的五个模型中，Ridge 的响应 Pearson 最高（0.8963），Mini-VC 的全基因 MSE 最低（0.001935），
 MLP 的 Top-100 recovery 最高（0.7224）。scGPT 迁移和静态 Reactome 特征没有带来稳定提升。
 完整数字见下方结果表和 [五折报告](reports/scgpt_fivefold_results.md)。
 
@@ -416,8 +416,8 @@ Ridge 的表现与加性近似适合这个 pseudobulk 任务的解释相容，�
 
 Mini-VC 的宏平均全基因 MSE 降低 32.2%，五折均降低，Top-100 recovery 提高约 0.97 个百分点。
 相加基线的总体响应 Pearson 略高，优势主要来自 `fold2`。在 `CEBPE_CEBPA` 上，两种方法的
-响应 Pearson 均约为 0.9674，预测出的响应图样相近，但 Mini-VC 的全基因 MSE 从相加基线的
-0.020050 降至 0.002307。结果适用于本次 K562 CRISPRa 实验中有同批次组成单基因测量的条件。
+响应 Pearson 均约为 0.9674，两种预测的响应图样相近。相加基线的全基因 MSE 为
+0.020050，Mini-VC 为 0.002307。结果适用于本次 K562 CRISPRa 实验中有同批次组成单基因测量的条件。
 
 参见[详细报告](reports/additive_single_gene_baseline/detailed_report.txt)、
 [总体汇总](reports/additive_single_gene_baseline/overall.csv)、
@@ -477,7 +477,7 @@ Reactome 通路特征、模型前向/反向、scGPT 基因映射与分箱、指�
 
 仓库包含源码、固定配置、测试、方法与结果报告，以及最终 CSV、指标 JSON 和图。
 大型数据和模型产物按上面的命令下载或重建。旧报告文件名中的阶段编号保留，以便对应原始实验。
-准备上传的文件范围见 [UPLOAD.md](UPLOAD.md)。
+仓库收录范围见 [UPLOAD.md](UPLOAD.md)。
 
 ## 15. 引用与许可
 
@@ -489,5 +489,3 @@ Reactome 通路特征、模型前向/反向、scGPT 基因映射与分箱、指�
 项目自有代码采用 [MIT 许可证](LICENSE)，版权署名为 `Copyright (c) 2026 xifengke`。
 `src/mini_vc/scgpt_core/` 继续保留上游 MIT 许可证、版权声明和来源说明；
 第三方数据、预训练权重和其他资源遵循各自条款，不因本项目的 MIT 许可而改变。
-
-代码与文档的编写、整理使用了 Codex。实验设置和数值结果见配置、日志、逐条件指标和报告。
